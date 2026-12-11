@@ -4,12 +4,21 @@ Adds state machine functionality to `statesman`
 
 ## Installation
 
-Add these lines to your application's Gemfile:
+This gem is published to the bodyshopbidsdotcom GitHub Package Registry, not rubygems.org. Add these lines to your application's Gemfile:
 
 ```ruby
-gem 'state_machinable'
+source "https://rubygems.pkg.github.com/bodyshopbidsdotcom" do
+  gem 'state_machinable'
+end
+
 gem 'statesman'
 ```
+
+GitHub Packages requires authentication to install gems. Configure Bundler with your GitHub username and a personal access token that has the `read:packages` scope (authorized for SSO if required):
+
+    $ bundle config set --global rubygems.pkg.github.com USERNAME:TOKEN
+
+In CI, set the `BUNDLE_RUBYGEMS__PKG__GITHUB__COM` environment variable to `USERNAME:TOKEN` instead.
 
 And then execute:
 
@@ -18,7 +27,7 @@ And then execute:
 Or install it yourself as:
 
     $ gem install statesman
-    $ gem install state_machinable
+    $ gem install state_machinable --source "https://USERNAME:TOKEN@rubygems.pkg.github.com/bodyshopbidsdotcom"
 
 ## Setup
 
@@ -145,7 +154,24 @@ order.current_state
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
 
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and tags, and push the `.gem` file to [rubygems.org](https://rubygems.org).
+To install this gem onto your local machine, run `bundle exec rake install`.
+
+### Releasing
+
+The gem is published to the [bodyshopbidsdotcom GitHub Package Registry](https://rubygems.pkg.github.com/bodyshopbidsdotcom) (the gemspec's `allowed_push_host` blocks pushes to rubygems.org).
+
+1. Update the version number in `lib/state_machinable/version.rb` and merge it. GitHub Packages does not allow overwriting an existing version.
+2. Create a personal access token with the `write:packages` scope (authorized for SSO if required) and add it to `~/.gem/credentials` (must be `chmod 0600`):
+
+        ---
+        :github: Bearer YOUR_TOKEN
+
+3. Build and push the gem:
+
+        $ gem build state_machinable.gemspec
+        $ gem push --key github --host https://rubygems.pkg.github.com/bodyshopbidsdotcom state_machinable-VERSION.gem
+
+4. Tag the release: `git tag vVERSION && git push origin vVERSION`.
 
 ## Contributing
 
