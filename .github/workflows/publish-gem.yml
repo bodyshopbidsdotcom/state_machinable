@@ -1,0 +1,16 @@
+name: Build and Publish Ruby Gem on Tag Pushes
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Build and Publish Ruby Gem on Tag Pushes
+      uses: bodyshopbidsdotcom/gh-action-publish-gem-on-tag@1.2.0
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }}
+        owner: bodyshopbidsdotcom
