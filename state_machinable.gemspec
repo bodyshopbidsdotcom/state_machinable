@@ -10,14 +10,15 @@ Gem::Specification.new do |spec|
   spec.email         = ["santiago@snapsheet.me"]
 
   spec.summary       = %q{Gem that adds functionality to statesman}
-  spec.homepage      = "https://github.com/snapsheet/state_machinable"
+  spec.homepage      = "https://github.com/bodyshopbidsdotcom/state_machinable"
   spec.license       = "MIT"
 
   if spec.respond_to?(:metadata)
-    spec.metadata['allowed_push_host'] = "https://rubygems.org"
+    spec.metadata['github_repo'] = 'https://github.com/bodyshopbidsdotcom/state_machinable'
+    spec.metadata['allowed_push_host'] = 'https://rubygems.pkg.github.com/bodyshopbidsdotcom'
   else
-    raise "RubyGems 2.0 or newer is required to protect against " \
-      "public gem pushes."
+    raise 'RubyGems 2.0 or newer is required to protect against ' \
+      'public gem pushes.'
   end
 
   spec.files         = `git ls-files -z`.split("\x0").reject do |f|
