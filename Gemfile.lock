@@ -1,8 +1,8 @@
 PATH
   remote: .
   specs:
-    state_machinable (4.0.0)
-      activesupport (>= 4, < 7)
+    state_machinable (4.1.0)
+      activesupport (>= 4, < 8)
       statesman (> 2.0, < 10.0)
 
 GEM
@@ -43,17 +43,19 @@ GEM
       diff-lcs (>= 1.2.0, < 2.0)
       rspec-support (~> 3.9.0)
     rspec-support (3.9.4)
-    sqlite3 (1.4.4)
+    sqlite3 (1.7.3-arm64-darwin)
+    sqlite3 (1.7.3-x86_64-darwin)
     statesman (9.0.1)
     tzinfo (2.0.5)
       concurrent-ruby (~> 1.0)
     zeitwerk (2.6.6)
 
 PLATFORMS
+  arm64-darwin-24
   x86_64-darwin-21
 
 DEPENDENCIES
-  activerecord (>= 5.1, < 7)
+  activerecord (>= 5.1, < 8)
   bundler
   pry
   rake (~> 10.0)
