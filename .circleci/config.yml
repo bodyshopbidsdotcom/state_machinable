@@ -14,7 +14,7 @@ references:
     save_cache:
       paths:
         - ./vendor/bundle
-      key: v1_bundler_deps-{{ checksum "Gemfile.lock" }}-{{ checksum "ruby_version.rev" }} # CIRCLE_JOB e.g. "ruby-2.5"
+      key: v1_bundler_deps-{{ checksum "Gemfile.lock" }}-{{ checksum "ruby_version.rev" }} # CIRCLE_JOB e.g. "ruby-2.7"
   bundle: &bundle
     run:
       name: install dependencies
@@ -23,7 +23,7 @@ references:
         echo "export BUNDLE_RETRY=3" >> $BASH_ENV
         echo "export BUNDLE_PATH=$(pwd)/vendor/bundle" >> $BASH_ENV
         source $BASH_ENV
-        gem install bundler -v 1.17.3
+        gem install bundler -v 2.3.16
         bundle install
 
 jobs:
@@ -51,4 +51,4 @@ workflows:
       - test:
           matrix:
             parameters:
-              ruby_version: ["2.5", "2.6", "2.7"]
+              ruby_version: ["2.7", "3.0", "3.1"]
